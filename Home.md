@@ -1,79 +1,57 @@
-Ohne einen spezifischen Sourcecode als Referenz, werde ich eine allgemeine Dokumentation erstellen, basierend auf einem hypothetischen Python-Script.
-
-Der Sourcecode:
-
 ```python
-def add(a, b):
- """
- Diese Funktion nimmt zwei Zahlen als Argumente und gibt ihre Summe zurück.
- """
- return a + b
+class Employee:
+ def __init__(self, name, age, salary):
+ self.name = name
+ self.age = age
+ self.salary = salary
 
-def subtract(a, b):
- """
- Diese Funktion nimt zwei Zahlen als Argumente und gibt ihre Differenz zurück.
- """
- return a - b
+ def work(self):
+ return f"{self.name} is working"
+
+ def set_salary(self, salary):
+ self.salary = salary
+ return f"{self.name}'s salary has been set to {self.salary}"
 ```
 
-# Documentation of Simple Calculator
+# Employee Class Documentation
 
-The Simple Calculator is a very basic Python script that provides mathematical functionalities such as addition and subtraction of two numbers.
+## Overview
+Diese Dokumentation beschreibt, wie man die `Employee` Klasse in Python verwendet. Die Klasse hat Methoden, um einen Mitarbeiter zu erstellen, Arbeit zu simulieren und das Gehalt eines Mitarbeiters zu setzen.
 
-## Getting Started
+## Class Attributes
+- `name` : Der Name des Mitarbeiters (String)
+- `age` : Das Alter des Mitarbeiters (Integer)
+- `salary` : Das Gehalt des Mitarbeiters (Float)
 
-1. Clone the repository or download the Python script on your local machine.
-2. Run the Python script using an IDE or a terminal. Ensure Python is installed on your machine.
+## Class Methods
 
-## Functions
+### `__init__(self, name, age, salary)`: 
+Der Konstruktor der Klasse. Er nimmt drei Parameter: `name`, `age` und `salary`, welche die Eigenschaften des Mitarbeiters darstellen.
 
-### add(a, b)
-
-The ```add()``` function performs addition of two numbers.
-
-**Parameters**
-
-- **a** (int or float): The first number to add.
-- **b** (int or float): The second number to add.
-
-**Returns**
-
-- Sum of a and b (int or float).
-
-**Example**
+Beispiel:
 
 ```python
-result = add(10, 5)
-print(result) # Outputs: 15
+emp1 = Employee("John", 25, 50000)
 ```
 
-### subtract(a, b)
+### `work(self)`:
+Diese Funktion akzeptiert keine Parameter und gibt einen String zurück, der repräsentiert, dass der Mitarbeiter arbeitet.
 
-The ```subtract()``` function performs subtraction of two numbers.
-
-**Parameters**
-
-- **a** (int or float): The number from which another number will be subtracted.
-- **b** (int or float): The number to subtract from the first number.
-
-**Returns**
-
-- Difference of a and b (int or float).
-
-**Example**
+Beispiel:
 
 ```python
-result = subtract(10, 5)
-print(result) # Outputs: 5
+emp1 = Employee("John", 25, 50000)
+print(emp1.work()) # output: "John is working"
 ```
 
-## Contribution
+### `set_salary(self, salary)`:
+Diese Methode setzt das Gehalt eines Mitarbeiters auf den übergebenen Wert und gibt eine entsprechende Botschaft zurück. Sie akzeptiert einen Parameter: `salary` - das neue Gehalt des Mitarbeiters.
 
-You can contribute to this project by submitting bugs, improving the codebase, or suggesting enhancements.
-For any changes, please:
+Beispiel:
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/fooBar`)
-3. Commit your changes (`git commit -m 'Add some fooBar'`)
-4. Push to the branch (`git push origin feature/fooBar`)
-5. Create a new pull request
+```python
+emp1 = Employee("John", 25, 50000)
+print(emp1.set_salary(60000)) # output: "John's salary has been set to 60000"
+```
+
+Zusammenfassend ermöglicht die `Employee` Klasse ein einfaches Modellieren und Manipulieren von Mitarbeitern in Python.
