@@ -1,57 +1,98 @@
 ```python
-class Employee:
- def __init__(self, name, age, salary):
- self.name = name
- self.age = age
- self.salary = salary
+# Import Required Libraries
+import pandas as pd
 
- def work(self):
- return f"{self.name} is working"
+class DataAnalysis:
+ def __init__(self, filepath):
+ self.data = pd.read_csv(filepath)
 
- def set_salary(self, salary):
- self.salary = salary
- return f"{self.name}'s salary has been set to {self.salary}"
+ def filter_by_column_value(self, column, value):
+ filtered_data = self.data[self.data[column] == value]
+ return filtered_data
+
+ def compute_average(self, column): 
+ avg = self.data[column].mean()
+ return avg
+
+ def save_to_csv(self, filepath):
+ self.data.to_csv(filepath, index=False)
 ```
 
-# Employee Class Documentation
+---
 
-## Overview
-Diese Dokumentation beschreibt, wie man die `Employee` Klasse in Python verwendet. Die Klasse hat Methoden, um einen Mitarbeiter zu erstellen, Arbeit zu simulieren und das Gehalt eines Mitarbeiters zu setzen.
+# Data Analysis Class
 
-## Class Attributes
-- `name` : Der Name des Mitarbeiters (String)
-- `age` : Das Alter des Mitarbeiters (Integer)
-- `salary` : Das Gehalt des Mitarbeiters (Float)
+This Python file contains a single class, `DataAnalysis`, that provides simple data analysis methods for CSV files using the pandas library.
 
-## Class Methods
+## Getting Started
 
-### `__init__(self, name, age, salary)`: 
-Der Konstruktor der Klasse. Er nimmt drei Parameter: `name`, `age` und `salary`, welche die Eigenschaften des Mitarbeiters darstellen.
-
-Beispiel:
+Import the `DataAnalysis` class from the source code file.
 
 ```python
-emp1 = Employee("John", 25, 50000)
+from your_file import DataAnalysis
 ```
 
-### `work(self)`:
-Diese Funktion akzeptiert keine Parameter und gibt einen String zurück, der repräsentiert, dass der Mitarbeiter arbeitet.
+## Creating an Instance
 
-Beispiel:
+Create a new instance of the class.
 
 ```python
-emp1 = Employee("John", 25, 50000)
-print(emp1.work()) # output: "John is working"
+da = DataAnalysis('your_file.csv')
 ```
 
-### `set_salary(self, salary)`:
-Diese Methode setzt das Gehalt eines Mitarbeiters auf den übergebenen Wert und gibt eine entsprechende Botschaft zurück. Sie akzeptiert einen Parameter: `salary` - das neue Gehalt des Mitarbeiters.
+This will read CSV file from provided filepath and initialize DataAnalysis object with that data.
 
-Beispiel:
+## Methods
+
+### `filter_by_column_value(self, column, value)`
+
+This method returns a new DataFrame filtered by `value` in the column `column`.
+
+**Args:**
+
+- `column` (str): The column to filter by.
+- `value` (str): The value to filter by.
+
+**Returns:**
+
+- `filtered_data` (DataFrame): New DataFrame filtered by `value` in `column`.
 
 ```python
-emp1 = Employee("John", 25, 50000)
-print(emp1.set_salary(60000)) # output: "John's salary has been set to 60000"
+filtered_data = da.filter_by_column_value('column_name', 'value')
 ```
 
-Zusammenfassend ermöglicht die `Employee` Klasse ein einfaches Modellieren und Manipulieren von Mitarbeitern in Python.
+---
+
+### `compute_average(self, column)`
+
+This method computes and returns the mean of the column `column`.
+
+**Args:**
+
+- `column` (str): The column to compute the average.
+
+**Returns:**
+
+- `avg` (float): Mean of `column`.
+
+```python
+avg = da.compute_average('column_name')
+```
+
+---
+
+### `save_to_csv(self, filepath)`
+
+This method saves the DataFrame to a CSV file at `filepath`.
+
+**Args:**
+
+- `filepath` (str): The filepath to save the CSV file.
+
+```python
+da.save_to_csv('new_filepath.csv')
+```
+
+This will save your DataFrame into a new CSV file at the provided location.
+
+---
