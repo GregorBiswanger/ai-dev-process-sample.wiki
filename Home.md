@@ -1,89 +1,55 @@
 ```python
-class Converter:
+# Import der benötigten Bibliotheken
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
 
- def __init__(self, unit):
- self.unit = unit
- 
- def convert_length(self, value):
- if self.unit == "cm":
- return value/2.54
- elif self.unit == "inch":
- return value*2.54
- else:
- return "Invalid unit. Please use 'cm' or 'inch'."
+# Liest eine CSV-Datei und speichert die Daten in einem DataFrame 
+df = pd.read_csv('your_data.csv')
 
- def convert_weight(self, value):
- if self.unit == "lb":
- return value/2.2046
- elif self.unit =="kg":
- return value*2.2046
- else:
- return "Invalid unit. Please use 'lb' or 'kg'."
+# Bestimmt die Zielvariable und die Feature-Variablen
+y = df['TargetColumn']
+X = df.drop('TargetColumn', axis=1)
+
+# Teilt die Daten in Trainings- und Testdaten auf
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Erstellt ein lineares Regressionsmodell und trainiert es mit den Trainingsdaten
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# Prognostiziert Zielwerte für die Testdaten
+predictions = model.predict(X_test)
 ```
 
-# Converter Class Documentation
+# Dokumentation
 
-This is a Python class designed to convert the lengths and weights between metric and imperial units. The `Converter` class supports conversion in two categories, namely weight and length. 
+## Voraussetzungen
 
-## Constructor
+Um diesen Python-Code auszuführen, müssen Sie die Bibliotheken `pandas`, `sklearn.model_selection` und `sklearn.linear_model` installiert haben.
 
-```python
-def __init__(self, unit):
+Installationsbefehl:
+
+```
+pip install pandas scikit-learn
 ```
 
-The constructor takes a single argument `unit` which refers to the unit you want to convert to. It can be any of the following:
+## Datei einrichten
 
-- "cm"
-- "inch"
-- "kg"
-- "lb"
+Ändern Sie den Namen der Datei `'your_data.csv'` in den Namen der tatsächlichen CSV-Datei, die Sie verwenden möchten. Das DataFrame `df` speichert den Inhalt Ihrer CSV-Datei.
 
-## Methods
+## Features und Target-Variable festlegen
 
-### convert_length
+Ersetzen Sie `'TargetColumn'` durch den Namen der Ziel-Spalte (abhängige Variable) in Ihrem Datensatz. Der Code erstellt die Zielvariable `y` und die Feature-Variablen `X`.
 
-```python
-def convert_length(self, value):
-```
-This method converts the value of length. Based on the unit which is set in constructor i.e., "cm" or "inch", it converts the given length value from inches to centimeters or vice versa.
+## Trainings- und Testset erstellen
 
-__Arguments__:
+Der Code teilt die Daten automatisch in ein Trainingsset und ein Testset auf, wobei das Testset 20% der ursprünglichen Datenmenge enthält. Wenn Sie den Testset-Anteil ändern möchten, ändern Sie den Parameter `test_size` entsprechend. Der Parameter `random_state` wird auf 42 gesetzt, um die Reproduzierbarkeit zu gewährleisten.
 
-- `value`: the length value you want to convert. It should be a positive number.
+## Modelltraining
 
-__Returns__:
-- Returns the converted length.
+Der Code erstellt ein lineares Regressionsmodell und trainiert es mit dem Trainingsset. Der trainierte Regressor wird in der Variable `model` gespeichert.
 
-### convert_weight
+## Prognose
 
-```python
-def convert_weight(self, value):
-```
-This method converts the weight value. Based on the unit which is set in constructor i.e., "lb" or "kg", it converts the given weight value from pounds to kilograms or vice versa.
-
-__Arguments__:
-
-- `value`: the weight value you want to convert. It should be a positive number.
-
-__Returns__:
-- Returns the converted weight value.
-
-__Example:__
-
-```python
-# Create a Converter instance for converting to "inch". 
-conv = Converter("inch")
-
-# Convert 10 cm to inches.
-result = conv.convert_length(10)
-
-# result should be approximately 3.937 inches.
-
-# Create a Converter instance for kg to lb conversion.
-conv = Converter("lb")
-
-# Convert 2 kg to lbs.
-result = conv.convert_weight(2)
-
-# result should be approximately 4.409 lbs.
-```
+Zuletzt verwendet der Code das erstellte und trainierte Modell, um Zielwerte für die Testdaten zu prognostizieren. Diese Prognosen werden in der Variable `predictions` gespeichert.
