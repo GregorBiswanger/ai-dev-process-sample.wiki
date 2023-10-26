@@ -1,52 +1,89 @@
-# Dokumentation
-
-Dieses Dokument erklärt, wie der vorliegende Sourcecode in Ihrer Anwendung verwendet werden kann. Zuvor sollten Sie sicherstellen, dass alle Voraussetzungen erfüllt sind und Sie mit den Grundkonzepten vertraut sind.
-
-## Voraussetzungen
-
-- Wissen über Programmiersprachen
-- Notwendige Software und Tools installiert (wie in der Installationsanleitung beschrieben)
-- Genügend Rechen- und Speicherressourcen
-
-## Code Verwendung
-
-Befolgen Sie die folgenden Schritte, um diesen Code in Ihrer Anwendung zu verwenden:
-
-1. **Import des Codes**: Fügen Sie den Quellcode Ihrer Anwendung hinzu. Dies kann durch Kopieren und Einfügen des Codes oder durch Hinzufügen der Referenz auf die Datei erfolgen. 
-
 ```python
-# In deinem Python-Script
-import anzuwendender_code
-```
+class Converter:
 
-2. **Aufruf der Methoden**: Nachdem der Code importiert wurde, können Sie auf alle Klassen, Methoden und Funktionen zugreifen und diese in Ihrer Anwendung verwenden. Für die meisten Funktionen müssen Sie Parameter bereitstellen. 
-
-```python
-# Aufruf einer Funktion
-anzuwendender_code.funktionsname(parameter1, parameter2)
-```
-
-3. **Verwaltung von Ausnahmen**: Der Code kann Ausnahmen auslösen, und Sie sollten sicherstellen, dass Ihre Anwendung diese korrekt behandelt. Eine gute Praxis ist es, den Code in einem 'try / except' Block auszuführen.
-
-```python
-# Ausnahmenbehandlung
-try:
- anzuwendender_code.funktionsname(parameter1, parameter2)
-except Exception as e:
- # Behandlung der Ausnahme
- print(str(e))
-```
-
-## FAQ
-
-**Frage:** Welche Art von Fehler kann der Code auslösen? 
-**Antwort:** Der Code kann alle Arten von Fehler auslösen, siehe Dokumentation der von Ihnen verwendeten Funktionen für mehr Informationen.
+ def __init__(self, unit):
+ self.unit = unit
  
-**Frage:** Wie verarbeite ich die von den Funktionen zurückgegebenen Daten? 
-**Antwort:** Die meisten Funktionen geben Daten zurück, die Sie in Ihrer Anwendung weiterverarbeiten können. Die genaue Verarbeitung hängt von Ihren spezifischen Anforderungen ab. Die allgemeine Praxis ist es, die Rückgabe in einer Variablen zu speichern und dann wie gewünscht zu verwenden.
+ def convert_length(self, value):
+ if self.unit == "cm":
+ return value/2.54
+ elif self.unit == "inch":
+ return value*2.54
+ else:
+ return "Invalid unit. Please use 'cm' or 'inch'."
 
-Seien Sie sicher, dass Sie alle Änderungen korrekt testen und Debugging durchführen, bevor Sie Ihre Anwendung in der Produktion einsetzen.
+ def convert_weight(self, value):
+ if self.unit == "lb":
+ return value/2.2046
+ elif self.unit =="kg":
+ return value*2.2046
+ else:
+ return "Invalid unit. Please use 'lb' or 'kg'."
+```
 
-## Lizenz
+# Converter Class Documentation
 
-Dieser Code wird unter der im Repository angegebenen Lizenz zur Verfügung gestellt. Bitte stellen Sie sicher, dass Sie die Lizenzbedingungen einhalten.
+This is a Python class designed to convert the lengths and weights between metric and imperial units. The `Converter` class supports conversion in two categories, namely weight and length. 
+
+## Constructor
+
+```python
+def __init__(self, unit):
+```
+
+The constructor takes a single argument `unit` which refers to the unit you want to convert to. It can be any of the following:
+
+- "cm"
+- "inch"
+- "kg"
+- "lb"
+
+## Methods
+
+### convert_length
+
+```python
+def convert_length(self, value):
+```
+This method converts the value of length. Based on the unit which is set in constructor i.e., "cm" or "inch", it converts the given length value from inches to centimeters or vice versa.
+
+__Arguments__:
+
+- `value`: the length value you want to convert. It should be a positive number.
+
+__Returns__:
+- Returns the converted length.
+
+### convert_weight
+
+```python
+def convert_weight(self, value):
+```
+This method converts the weight value. Based on the unit which is set in constructor i.e., "lb" or "kg", it converts the given weight value from pounds to kilograms or vice versa.
+
+__Arguments__:
+
+- `value`: the weight value you want to convert. It should be a positive number.
+
+__Returns__:
+- Returns the converted weight value.
+
+__Example:__
+
+```python
+# Create a Converter instance for converting to "inch". 
+conv = Converter("inch")
+
+# Convert 10 cm to inches.
+result = conv.convert_length(10)
+
+# result should be approximately 3.937 inches.
+
+# Create a Converter instance for kg to lb conversion.
+conv = Converter("lb")
+
+# Convert 2 kg to lbs.
+result = conv.convert_weight(2)
+
+# result should be approximately 4.409 lbs.
+```
