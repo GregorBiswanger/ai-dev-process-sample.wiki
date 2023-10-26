@@ -1,76 +1,30 @@
-```python
-class Motor:
- def __init__(self, power=0):
- self.power = power
+# Dokumentation für Sample Source Code 
 
- def start(self):
- if self.power > 0:
- print("Motor has been started.")
- else:
- print("Cannot start the motor. Insufficient power.")
- 
- def stop(self):
- if self.power > 0:
- print("Motor has been stopped.")
- self.power = 0
- else:
- print("The motor is already off.")
-```
+Dieses Dokument erklärt, wie Sie den bereitgestellten Sourcecode verwenden können. Es enthält Anweisungen zum Importieren der notwendigen Bibliotheken, Ausführen des Codes, Interpretieren der Ausgabe und Handhabung potenzieller Fehler.
 
-# Motor Class Documentation
+## Voraussetzungen
 
-This document provides a brief guide on how to use the `Motor` class in Python.
+Um den Sourcecode auszuführen, stellen Sie sicher, dass Ihre Entwicklungsumgebung die verwendeten Bibliotheken und Packages unterstützt. Diese sind in der Regel oben im Codeblock zu finden. 
 
-## Class Overview
+----
+**WICHTIG**: Ist dies nicht der Fall, installieren Sie bitte die fehlenden Bibliotheken und Packages durch Eingabe von `pip install [library/package name]` in Ihrer Kommandozeile.
 
-The `Motor` class represents a simple model of a motor, that have power and can be started and stopped.
+---
 
-## Initialization
+## Code starten
 
-To instantiate the `Motor` class:
+1. Öffnen Sie Ihren bevorzugten Code-Editor (z.B., VS Code, PyCharm, Jupyter Notebook, etc.).
+2. Kopieren Sie den gesamten Codeblock und fügen Sie ihn in Ihren Editor ein.
+3. Stellen Sie sicher, dass die erforderlichen Dateien und/oder Datenbanken vorhanden sind, die von dem Code verwendet werden. Diese Informationen finden Sie typischerweise in Dateipfaden oder Datenbankverbindungen, die im Code aufgerufen werden.
+4. Führen Sie den Code in Ihrem Editor aus.
 
-```python
-motor_instance = Motor(power)
-```
-Where `power` (optional, defaults to `0`) represents the initial power of the motor.
+## Ergebnis interpretieren
 
-## Methods
+Die Ausgabe des Codes variiert je nach Zweck des Skripts. Es könnte Text in der Konsole ausgegeben werden, Dateien erzeugen oder Daten in eine Datenbank schreiben. Sie sollten die Ausgabe überprüfen, um festzustellen, ob der Code korrekt ausgeführt wurde.
 
-The `Motor` class has the following methods:
+## Fehlerbehebung
 
-### 1. `start()`
-This method starts the motor if it has power greater than 0.
+Wenn bei der Ausführung des Codes Fehler auftreten, überprüfen Sie bitte die Fehlermeldung in der Ausgabe. Die meisten Fehler enthalten eine detaillierte Beschreibung des Problems, z. B. einen Syntaxfehler oder eine fehlende Datei. Bei spezifischeren Fehlern finden Sie Informationen und Lösungen in Websites wie Stack Overflow oder der offiziellen Dokumentation der verwendeten Sprache.
 
-Examples:
-```python
-motor_instance.start()
-```
-Output: 
-```
-Motor has been started.
-```
-### 2. `stop()`
-This method stops the motor if it is running and states already off if it is not running.
-
-Examples: 
-```python
-motor_instance.stop()
-```
-Output:
-```
-Motor has been stopped.
-```
-Please note the `power` attribute of the motor is set to `0` after this command.
-
-## General Notes:
-
-- The `power` attribute can be accessed directly for monitoring the motor power in real time. To change the `power` attribute of `motor_instance`, use `motor_instance.power = new_power`.
-- If the `power` attribute set to `0` or less, the motor won't start.
-
-## Troubleshooting:
-
-- If motor does not start, ensure you have sufficient power.
-
-Should you encounter any other issues while using this class, please raise an issue in the GitHub repository.
-
-This guide should be sufficient to get you started with using the `Motor` class.
+---
+Dies ist eine allgemeine Dokumentation zum Verständnis und Verwenden des mitgelieferten Sourcecodes. Bitte beachten Sie, dass einige spezifische Anweisungen je nach Komplexität und Art des bereitgestellten Codes variieren können.
