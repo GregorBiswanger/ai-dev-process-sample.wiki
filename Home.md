@@ -1,55 +1,80 @@
+**Source Code**:
+
 ```python
-# Import der benötigten Bibliotheken
 import pandas as pd
-from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LinearRegression
 
-# Liest eine CSV-Datei und speichert die Daten in einem DataFrame 
-df = pd.read_csv('your_data.csv')
+class MyDataFrame():
+ def __init__(self, data):
+ '''
+ Constructor for the MyDataFrame class, initializes with data input.
+ Args:
+ data : a list of lists where each inner list represents a row.
+ '''
+ self.data = pd.DataFrame(data)
 
-# Bestimmt die Zielvariable und die Feature-Variablen
-y = df['TargetColumn']
-X = df.drop('TargetColumn', axis=1)
+ def add_column(self, column, column_name):
+ '''
+ Adds a column to the DataFrame.
+ Args:
+ column : a list of values to create the new column.
+ column_name : the name to assign to the new column.
+ '''
+ self.data[column_name] = pd.Series(column)
 
-# Teilt die Daten in Trainings- und Testdaten auf
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
-
-# Erstellt ein lineares Regressionsmodell und trainiert es mit den Trainingsdaten
-model = LinearRegression()
-model.fit(X_train, y_train)
-
-# Prognostiziert Zielwerte für die Testdaten
-predictions = model.predict(X_test)
+ def get_column(self, column_name):
+ '''
+ Returns specified column from the DataFrame.
+ Args:
+ column_name : the name of the column to retrieve.
+ Returns:
+ A pandas Series object representing the column.
+ '''
+ return self.data[column_name]
 ```
 
-# Dokumentation
+# Documentation
 
-## Voraussetzungen
+## Class `MyDataFrame`
 
-Um diesen Python-Code auszuführen, müssen Sie die Bibliotheken `pandas`, `sklearn.model_selection` und `sklearn.linear_model` installiert haben.
+This class includes functionality for creating and manipulating pandas DataFrames using list inputs. You can initialize it with a list of lists, where each inner list represents a row of the DataFrame.
 
-Installationsbefehl:
+### Initialization
 
+- `my_dataframe = MyDataFrame(data)`
+ 
+Creates an instance of the `MyDataFrame` class. The `data` parameter should be a list of lists where each inner list represents a row of data.
+
+For example: 
+
+```python
+data = [[1, 'a', 'A'], [2, 'b', 'B'], [3, 'c', 'C']]
+my_dataframe = MyDataFrame(data)
 ```
-pip install pandas scikit-learn
+
+### Methods
+
+#### `add_column(column, column_name)` 
+
+This method will add a new column to the DataFrame. It accepts two parameters: `column` (a list of values for the new column), and `column_name` (a string that will be the name of the new column).
+
+For example:
+```python
+column = [4, 5, 6]
+column_name = 'D'
+my_dataframe.add_column(column, column_name)
 ```
 
-## Datei einrichten
+#### `get_column(column_name)`
 
-Ändern Sie den Namen der Datei `'your_data.csv'` in den Namen der tatsächlichen CSV-Datei, die Sie verwenden möchten. Das DataFrame `df` speichert den Inhalt Ihrer CSV-Datei.
+Retrieve the entire column from the DataFrame. It accepts one parameter: `column_name` (a string that identifies the column to be retrieved). The function returns a pandas `Series` object.
 
-## Features und Target-Variable festlegen
+For example:
+```python
+column = my_dataframe.get_column('B')
+```
 
-Ersetzen Sie `'TargetColumn'` durch den Namen der Ziel-Spalte (abhängige Variable) in Ihrem Datensatz. Der Code erstellt die Zielvariable `y` und die Feature-Variablen `X`.
+### Dependencies
 
-## Trainings- und Testset erstellen
+- `pandas` library (you can install it via pip: `pip install pandas`)
 
-Der Code teilt die Daten automatisch in ein Trainingsset und ein Testset auf, wobei das Testset 20% der ursprünglichen Datenmenge enthält. Wenn Sie den Testset-Anteil ändern möchten, ändern Sie den Parameter `test_size` entsprechend. Der Parameter `random_state` wird auf 42 gesetzt, um die Reproduzierbarkeit zu gewährleisten.
-
-## Modelltraining
-
-Der Code erstellt ein lineares Regressionsmodell und trainiert es mit dem Trainingsset. Der trainierte Regressor wird in der Variable `model` gespeichert.
-
-## Prognose
-
-Zuletzt verwendet der Code das erstellte und trainierte Modell, um Zielwerte für die Testdaten zu prognostizieren. Diese Prognosen werden in der Variable `predictions` gespeichert.
+**Note:** Always be careful with your data. Make sure that the list of lists all have the same length otherwise the `MyDataFrame` class may not work as expected. Similarly, when adding new columns, ensure the column data has the same length as the existing DataFrame.
