@@ -1,98 +1,80 @@
 ```python
-# Import Required Libraries
-import pandas as pd
+class Calculator:
+ def __init__(self):
+ self.value = 0
 
-class DataAnalysis:
- def __init__(self, filepath):
- self.data = pd.read_csv(filepath)
+ def add(self, num):
+ self.value += num
+ return self.value
 
- def filter_by_column_value(self, column, value):
- filtered_data = self.data[self.data[column] == value]
- return filtered_data
+ def subtract(self, num):
+ self.value -= num
+ return self.value
 
- def compute_average(self, column): 
- avg = self.data[column].mean()
- return avg
+ def multiply(self, num):
+ self.value *= num
+ return self.value
 
- def save_to_csv(self, filepath):
- self.data.to_csv(filepath, index=False)
+ def divide(self, num):
+ if num != 0:
+ self.value /= num
+ return self.value
 ```
 
----
+# Calculator Class Documentation
 
-# Data Analysis Class
+## Overview
+This documentation provides instructions on how to use the `Calculator` class. This class provides basic arithmetic operations such as addition, subtraction, multiplication, and division.
 
-This Python file contains a single class, `DataAnalysis`, that provides simple data analysis methods for CSV files using the pandas library.
+## Initialization
 
-## Getting Started
-
-Import the `DataAnalysis` class from the source code file.
+To create an instance of the `Calculator` class, initialize it as follows:
 
 ```python
-from your_file import DataAnalysis
+calc = Calculator()
 ```
 
-## Creating an Instance
-
-Create a new instance of the class.
-
-```python
-da = DataAnalysis('your_file.csv')
-```
-
-This will read CSV file from provided filepath and initialize DataAnalysis object with that data.
+This instance starts with an initial value of 0.
 
 ## Methods
 
-### `filter_by_column_value(self, column, value)`
+The `Calculator` class contains the following methods:
 
-This method returns a new DataFrame filtered by `value` in the column `column`.
-
-**Args:**
-
-- `column` (str): The column to filter by.
-- `value` (str): The value to filter by.
-
-**Returns:**
-
-- `filtered_data` (DataFrame): New DataFrame filtered by `value` in `column`.
-
+### add
+To add a number to the current value, use the `add` method:
+ 
 ```python
-filtered_data = da.filter_by_column_value('column_name', 'value')
+calc.add(5)
 ```
 
----
+This increases the `calc` value by 5. The `add` method returns the new value of `calc`.
 
-### `compute_average(self, column)`
-
-This method computes and returns the mean of the column `column`.
-
-**Args:**
-
-- `column` (str): The column to compute the average.
-
-**Returns:**
-
-- `avg` (float): Mean of `column`.
+### subtract
+To subtract a number from the current value, use the `subtract` method:
 
 ```python
-avg = da.compute_average('column_name')
+calc.subtract(3)
 ```
 
----
+This reduces the `calc` value by 3. The `subtract` method returns the new value of `calc`.
 
-### `save_to_csv(self, filepath)`
-
-This method saves the DataFrame to a CSV file at `filepath`.
-
-**Args:**
-
-- `filepath` (str): The filepath to save the CSV file.
+### multiply
+To multiply the current value by a number, use the `multiply` method:
 
 ```python
-da.save_to_csv('new_filepath.csv')
+calc.multiply(4)
 ```
 
-This will save your DataFrame into a new CSV file at the provided location.
+This multiplies the `calc` value by 4. The `multiply` method returns the new value of `calc`.
 
----
+### divide
+To divide the current value by a number, use the `divide` method:
+
+```python
+calc.divide(2)
+```
+
+This divides the `calc` value by 2. If the number is 0, the value of `calc` remains unchanged. The `divide` method returns the new value of `calc`.
+ 
+## Note
+- All the methods of `Calculator` class modify the `value` attribute in place.
