@@ -1,80 +1,31 @@
-**Source Code**:
+# How to use HelloWorld Project
 
-```python
-import pandas as pd
+## Overview
+This project includes very simple JavaScript code that outputs 'Hello World 33' to the console when run.
 
-class MyDataFrame():
- def __init__(self, data):
- '''
- Constructor for the MyDataFrame class, initializes with data input.
- Args:
- data : a list of lists where each inner list represents a row.
- '''
- self.data = pd.DataFrame(data)
+## Prerequisites
+Before you continue, make sure that you have the latest version of Node.js installed on your machine.
 
- def add_column(self, column, column_name):
- '''
- Adds a column to the DataFrame.
- Args:
- column : a list of values to create the new column.
- column_name : the name to assign to the new column.
- '''
- self.data[column_name] = pd.Series(column)
-
- def get_column(self, column_name):
- '''
- Returns specified column from the DataFrame.
- Args:
- column_name : the name of the column to retrieve.
- Returns:
- A pandas Series object representing the column.
- '''
- return self.data[column_name]
+You can confirm if Node.js is installed and its version by running the following command in the terminal:
+```bash
+node --version
 ```
+If Node.js is not installed, you can download it from the [official website](https://nodejs.org).
 
-# Documentation
+## Using the Code
 
-## Class `MyDataFrame`
+1. Download the `index.js` file or clone this project to your local machine.
 
-This class includes functionality for creating and manipulating pandas DataFrames using list inputs. You can initialize it with a list of lists, where each inner list represents a row of the DataFrame.
+2. Open your terminal/command prompt and navigate to the directory where the `index.js` file is located.
 
-### Initialization
-
-- `my_dataframe = MyDataFrame(data)`
- 
-Creates an instance of the `MyDataFrame` class. The `data` parameter should be a list of lists where each inner list represents a row of data.
-
-For example: 
-
-```python
-data = [[1, 'a', 'A'], [2, 'b', 'B'], [3, 'c', 'C']]
-my_dataframe = MyDataFrame(data)
+3. Once you are in the correct directory, run the following command:
+```bash
+node index.js
 ```
+4. After executing this command, 'Hello World 33' will be printed to the console.
 
-### Methods
+## Explanation
+This JavaScript code contains a single `console.log()` function that outputs a string (`'Hello World 33'`) into the console. When you execute `node index.js` in your terminal, Node.js runs the `index.js` file and `console.log('Hello World 33')` writes 'Hello World 33' into your console.
 
-#### `add_column(column, column_name)` 
-
-This method will add a new column to the DataFrame. It accepts two parameters: `column` (a list of values for the new column), and `column_name` (a string that will be the name of the new column).
-
-For example:
-```python
-column = [4, 5, 6]
-column_name = 'D'
-my_dataframe.add_column(column, column_name)
-```
-
-#### `get_column(column_name)`
-
-Retrieve the entire column from the DataFrame. It accepts one parameter: `column_name` (a string that identifies the column to be retrieved). The function returns a pandas `Series` object.
-
-For example:
-```python
-column = my_dataframe.get_column('B')
-```
-
-### Dependencies
-
-- `pandas` library (you can install it via pip: `pip install pandas`)
-
-**Note:** Always be careful with your data. Make sure that the list of lists all have the same length otherwise the `MyDataFrame` class may not work as expected. Similarly, when adding new columns, ensure the column data has the same length as the existing DataFrame.
+## Important Notes
+This is an extremely basic piece of JavaScript code, useful as a tester or placeholder but not used to complete any substantive functions. To use this in your own project, you likely want to expand this to include your own code.
