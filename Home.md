@@ -1,25 +1,136 @@
-# JavaScript HTTP Server Dokumentation
+```
+/*
+ * Filename: SimpleCalculator.java
+ * Author: Jane Doe
+ * Date: January 1, 2022
+ * Purpose: Demonstrates basic calculator operations.
+ */
+public class SimpleCalculator {
+ public double add(double a, double b) {
+ return a + b;
+ }
 
-Das vorgestellte Skript (`index.js`) ist ein einfacher httpserver, erzeugt mit dem eingebauten "http" Modul von Node.js. Das Skript gibt den Inhalt `'Hello World'` auf der Webseite aus und hört auf dem Port, der in der Umgebungsvariable `PORT` festgelegt ist. Wenn keine solche Variable vorhanden ist, wird stattdessen Port `3000` verwendet.
+ public double subtract(double a, double b) {
+ return a - b;
+ }
 
-## Voraussetzungen
+ public double multiply(double a, double b) {
+ return a * b;
+ }
 
-1. Installieren Sie Node.js, falls es nicht bereits auf Ihrem System installiert ist. Anleitungen zur Installation auf verschiedenen Betriebssystemen finden Sie auf der [offiziellen Website](https://nodejs.org/).
+ public double divide(double a, double b) {
+ if (b == 0) {
+ throw new IllegalArgumentException("Division by zero is not allowed.");
+ }
+ return a / b;
+ }
+}
+```
 
-2. (Optional) Wenn Sie einen anderen Port als Port `3000` verwenden möchten, richten Sie eine Umgebungsvariable `PORT` mit dem gewünschten Port ein.
+## Documentation
 
-## Verwendung
+### Class SimpleCalculator
 
-Führen Sie die folgenden Schritte aus, um den Server zu starten:
+This is a simple calculator implemented in Java. The class contains methods for performing basic calculator operations including addition, subtraction, multiplication, and division.
 
-1. Öffnen Sie ein Terminalfenster.
-2. Navigieren Sie zum Verzeichnis, in dem die `index.js`-Datei gespeichert ist.
-3. Geben Sie den folgenden Befehl ein und drücken Sie Enter: `node index.js`
-4. Sie sollten die Nachricht "Server läuft auf Port 3000" (oder auf dem von Ihnen gewählten Port) sehen.
-5. Der Server ist jetzt betriebsbereit. Sie können auf den Server zugreifen, indem Sie `http://localhost:3000` (oder den von Ihnen gewählten Port) in einen Webbrowser eingeben. Sie sollten die Nachricht "Hello World" sehen.
+#### Methods
 
-## Fehlerbehandlung
+##### add
 
-Das Skript beinhaltet bereits eine einfache Fehlerbehandlung. Sollte ein Fehler während des Auslieferungsprozesses der Seite auftreten, gibt das Skript die Nachricht 'Internal Server Error' zurück. Details zum Fehler werden im Konsolenfenster angezeigt. 
+```java
+public double add(double a, double b)
+```
 
-Wenn etwas schief geht, überprüfen Sie bitte die Konsolenausgabe auf Fehlerdetails. Zum Debuggen des Servers können Sie auch ein Node.js-Debugging-Tool verwenden.
+This method takes two double values as parameters and returns their sum. 
+
+Usage:
+
+```java 
+SimpleCalculator calculator = new SimpleCalculator();
+double result = calculator.add(5.0, 3.0); 
+```
+
+**Parameters:**
+
+* `a` - The first number.
+* `b` - The second number.
+
+**Returns:** 
+
+The sum of `a` and `b`.
+
+##### subtract
+
+```java
+public double subtract(double a, double b)
+```
+
+This method takes two double values and returns the result of `a` subtracted by `b`.
+
+Usage:
+
+```java 
+SimpleCalculator calculator = new SimpleCalculator();
+double result = calculator.subtract(7.0, 2.0); 
+```
+
+**Parameters:**
+
+* `a` - The minuend.
+* `b` - The subtrahend.
+
+**Returns:** 
+
+The difference between `a` and `b`.
+
+##### multiply
+
+```java
+public double multiply(double a, double b)
+```
+
+This method takes two double values `a` and `b` as parameters and returns their product. 
+
+Usage:
+
+```java 
+SimpleCalculator calculator = new SimpleCalculator();
+double result = calculator.multiply(3.0, 4.0); 
+```
+
+**Parameters:**
+
+* `a` - The first factor.
+* `b` - The second factor.
+
+**Returns:** 
+
+The product of `a` and `b`.
+
+##### divide
+
+```java
+public double divide(double a, double b)
+```
+
+This method takes two double values, and returns the quotient of `a` divided by `b`. If `b` is 0, an IllegalArgumentException is thrown.
+
+Usage:
+
+```java 
+SimpleCalculator calculator = new SimpleCalculator();
+double result = calculator.divide(10.0, 2.0); 
+```
+
+**Parameters:**
+
+* `a` - The dividend.
+* `b` - The divisor.
+
+**Returns:** 
+
+The quotient of `a` and `b`.
+
+**Throws:**
+
+`IllegalArgumentException` - If `b` is zero, as division by zero is not allowed.
