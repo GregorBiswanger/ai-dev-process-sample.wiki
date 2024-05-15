@@ -1,25 +1,34 @@
-# Index.js Dokumentation
+# Simple Joke Server
 
-Dieser Sourcecode ist eine einfache Node.js Anwendung, die einen HTTP-Server auf localhost-Adresse `127.0.0.1` und Port `3000` initialisiert und beim Zugriff auf diesen Server "Hello World" in plain Text ausgibt.
+Dieses Python-Script stellt einen einfachen HTTP-Server bereit, der auf http://127.0.0.1:3000/ lauscht und im Zufallsprinzip programmierbezogene Witze ausgibt.
 
 ## Nutzung
 
-Um diesen Code zu nutzen, befolgen Sie bitte die folgenden Schritte:
+Um diesen Server einzusetzen, benötigen Sie [Node.js](https://nodejs.org/) und npm. Wenn Sie diese nicht installiert haben, folgen Sie den Anweisungen auf der offiziellen Website, um sie auf Ihrem System zu installieren.
 
-1. Stellen Sie sicher, dass [Node.js](https://nodejs.org/) auf Ihrem Computer installiert ist.
-2. Speichern Sie den gegebenen Sourcecode in einer Datei namens `index.js` in einem Verzeichnis Ihrer Wahl.
-3. Öffnen Sie eine Kommandozeile (cmd, Terminal etc.) und navigieren Sie in das Verzeichnis, in dem sich die `index.js`-Datei befindet.
-4. Führen Sie den Befehl `node index.js` aus. Der Server läuft nun und Sie sollten die Ausgabe sehen: 'Server läuft auf http://127.0.0.1:3000/'.
-5. Öffnen Sie einen Webbrowser und geben Sie `http://127.0.0.1:3000` in die Adressleiste ein, um die Ausgabe 'Hello World' zu sehen.
+Sobald Sie Node.js und npm installiert haben, führen Sie die folgenden Schritte aus, um den Server zu starten:
 
-## Code-Anpassungen
+1. Klone das Repository auf deinen lokalen Computer und navigiere in das Verzeichnis:
 
-Wenn Sie den Code an Ihre Bedürfnisse anpassen möchten, können Sie Folgendes ändern:
+```
+git clone https://github.com/your-repository-url.git
+cd your-repository-name
+```
 
-- **Response Message**: Ändern Sie den String `'Hello World\\n'` in `response.end('Hello World\\n');` zu Ihrer gewünschten Antwortnachricht.
-- **Response Type**: Ändern Sie `'text/plain'` in `response.setHeader('Content-Type', 'text/plain');` zu Ihrem gewünschten Inhaltstyp.
-- **Server Port und Host**: Ändern Sie `3000` und `'127.0.0.1'` in `server.listen(3000, '127.0.0.1', ...);` zu Ihrem gewünschten Port und Host.
+2. Installieren Sie die notwendigen Abhängigkeiten:
 
-# Wichtig
+```
+npm install
+```
 
-Bitte beachten Sie, dass dies ein sehr einfacher HTTP-Server ist und nicht für die Produktion geeignet ist. Es fehlen viele für robuste Webanwendungen notwendige Merkmale wie Fehlerbehandlung, Routing, SSL-Unterstützung usw. Der Zweck dieses Servers ist hauptsächlich das Lernen und Testen.
+3. Starten Sie den Server:
+
+```
+node index.js
+```
+
+Nachdem der Server erfolgreich gestartet wurde, sollten Sie die folgende Meldung in Ihrer Konsole sehen: `Server läuft auf http://127.0.0.1:3000/`.
+
+Öffnen Sie einen Webbrowser und navigieren Sie zu http://127.0.0.1:3000/jokes, um einen zufälligen Witz zu erhalten. Wenn Sie stattdessen zu http://127.0.0.1:3000/ navigieren, erhalten Sie `Hello World\n`.
+
+Bitte beachten Sie, dass der Server nur auf der lokalen Maschine zugänglich ist. Sollte der Zugriff von außerhalb gewünscht werden, müssen zusätzliche Maßnahmen (wie zum Beispiel Port Forwarding oder die Veränderung der IP-Adresse und Ports innerhalb des Skripts) vorgenommen werden.
