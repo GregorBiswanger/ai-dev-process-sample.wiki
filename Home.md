@@ -1,37 +1,59 @@
-# Server.js Documentation
+# Programmer Jokes Server Documentation
 
-This is a simple script that creates an HTTP server using Node.js `http` module and listens to requests on port 3000. When the server gets a request, it sends back a response containing a 'Hello World' message.
+The provided source code sets up a simple HTTP server in Node.js that returns programming related jokes. This guide outlines on how to run this server and how to use it.
 
-## Usage
+## Requirements
 
-1. Make sure Node.js is installed on your computer, if not installed download it from [Node.js official site](https://nodejs.org/).
+- Node.js installed on your system
 
-2. Save the script into a file named `index.js`.
+## Running the Server
 
-3. Open your terminal and navigate to the directory where you saved `index.js` file.
+To start the server, navigate to the directory containing `index.js` in your terminal and run:
 
-4. Start the server:
- ```sh
- node index.js
- ```
- 
- You should see a message that says `Server running at http://localhost:3000/`.
+```bash
+node index.js
+```
 
-5. Open up a browser and go to `http://localhost:3000/`. You should see a plain text message that says `Hello World`.
+This will start the server on http://localhost:3000.
 
-## HTTP Server Configuration
+## Using the Server
 
-You can modify several aspects of the server:
+The server has two routes:
 
-- **Port:** The port the server listens on is set to 3000 as a constant at the top of the script. You can change `const PORT = 3000;` to any port you want your server to listen on.
-- **Response Content:** The server responds with 'Hello World' in plain text. You can change the `res.end('Hello World\\n');` line to send back different content.
+#### 1. `GET /`
 
-## Troubleshooting
+Provides a default response.
 
-In case you're having trouble starting up the server, here are a few things to check:
+**CURL command:**
 
-- Verify that Node.js is properly installed. In the terminal, type `node -v`. This should print a version number so you’ll be able to see that Node is installed.
+```bash
+curl http://localhost:3000/
+```
 
-- Check the terminal where you ran `node index.js`, if the server is already running, it would not start up again. In that case, stop the server by pressing `Ctrl+C` in the terminal where the server is running and try starting it again.
+**Response:**
+```
+Hello World
+```
 
-- Make sure nothing else is running on the port your server is listening on (default: 3000). You can choose a different port if the default one is being used.
+#### 2. `GET /jokes`
+Returns a random programming related joke.
+
+**CURL command:**
+
+```bash
+curl http://localhost:3000/jokes
+```
+
+**Response:**
+A random joke from the `jokes` array, for example:
+```
+Why do Java developers wear glasses? Because they don't see sharp.
+```
+
+If you want to add more jokes, add them to the `jokes` array in `index.js` file.
+
+## Conclusion
+
+This documentation should provide enough information to start the jokes server, make requests, and customize it to your needs. Remember to restart the server whenever you make changes to `index.js`.
+
+For any issues, refer to Node.js or HTTP module's official documentation.
