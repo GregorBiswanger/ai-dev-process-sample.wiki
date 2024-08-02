@@ -1,46 +1,21 @@
-# MyNodeServer Documentation
+# server.js Dokumentation (Benutzerführung)
+Das bereitgestellte Source-Code-File (server.js) ist ein Node.js-Server, der auf Port 3000 auf dem localhost (127.0.0.1) läuft und Programmierwitze erzeugt oder 'Hello World' ausgibt, je nachdem, welcher Endpunkt aufgerufen wird.
 
-## Overview
+## Setup
 
-Der `server.js` ist ein einfacher HTTP-Server, der in Node.js programmiert ist. Wenn der Server ausgeführt wird, hört er auf Anfragen an der Adresse `127.0.0.1` (localhost) und am Port `3000`. Bei jedem eingehenden Request antwortet der Server mit dem Text (Content-Type: 'text/plain') "Hello World".
+1. Stellen Sie sicher, dass Node.js auf Ihrem Computer installiert ist. Sie können es [hier](https://nodejs.org) herunterladen.
+2. Laden Sie die Datei server.js herunter und speichern Sie sie in einem geeigneten Verzeichnis.
+3. Öffnen Sie eine Konsole oder ein Terminal.
+4. Wechseln Sie in das Verzeichnis, in dem Sie die Datei server.js abgelegt haben (z.B. `cd /Pfad/zum/Verzeichnis`).
+5. Starten Sie den Server mit diesem Befehl: `node server.js`.
+6. Ihre Konsole sollte nun folgende Meldung anzeigen: `Server running at http://127.0.0.1:3000/`.
 
-## Installation
+## Verwendung
 
-Bevor Sie loslegen können, stellen Sie sicher, dass Node.js auf Ihrem System installiert ist. Falls nicht, besuchen Sie die [Node.js Website](https://nodejs.org/de/download/) und laden Sie den passenden Installer für Ihr System herunter und installieren ihn.
+- Greifen Sie auf `http://127.0.0.1:3000/` zu, um die Meldung "Hello World" zu erhalten.
+- Greifen Sie auf `http://127.0.0.1:3000/jokes` zu, um einen zufälligen Programmierwitz zu erhalten.
 
-## Nutzung
+Dieser Server ist sehr einfach und dient lediglich Demonstrationszwecken. Er ist nicht für den Produktionsgebrauch geeignet.
 
-### Schritt 1: Datei holen
-
-Kopieren Sie die Datei `server.js` in Ihr Arbeitsverzeichnis.
-
-### Schritt 2: Server ausführen
-
-Öffnen Sie eine Terminalinstanz (Kommandozeile), navigieren Sie in das Verzeichnis, in welchem sich Ihre `server.js`-Datei befindet und führen Sie folgende Eingabe aus:
-
-```sh
-node server.js
-```
-
-Ihr Server ist nun online und Sie sollten folgende Ausgabe im Terminal sehen:
-
-```sh
-Server running at http://127.0.0.1:3000/
-```
-
-### Schritt 3: Server testen
-
-Öffnen Sie einen Webbrowser und geben Sie die URL `http://127.0.0.1:3000/` ein.
-Sie sollten jetzt eine Seite sehen, die "Hello World" anzeigt.
-
-**Hinweis**: Sie können den Server anpassen, indem Sie den Port ändern (Standard ist 3000) und die Nachricht, die vom Server gesendet wird ('Hello World'), ändern.
-
-## Fehlerbehebung
-
-Falls Sie Probleme bei der Ausführung des Servers haben, stellen Sie sicher, dass Port 3000 auf Ihrem Gerät verfügbar ist und von keiner anderen Anwendung benutzt wird. 
-
-Beachten Sie bitte auch, dass Node.js ordnungsgemäß installiert ist und dass der Befehl `node` in Ihrem Terminal verfügbar ist. 
-
-## Lizenz
-
-Dieses Projekt ist unter der MIT Lizenz lizenziert.
+## Bekannte Einschränkungen
+Dieses Beispiel besitzt keine Fehlerbehandlungen, d.h. wenn der Server abstürzt oder es einen Fehler gibt, erhalten Sie möglicherweise keine passende Rückmeldung. Außerdem gibt der Server alle Nachrichten im text/plain-Format aus. Für den professionellen Einsatz wäre es ratsam, JSON oder ein anderes gängiges Datenformat zu verwenden.
