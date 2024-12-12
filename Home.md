@@ -1,29 +1,53 @@
-# Dokumentation
+# Server.js Dokumentation
 
-## Übersicht
-`server.js` ist ein einfacher HTTP-Server, der zufällige Witze aus einer festen Liste von Witzen zurückgibt, wenn die `/api/jokes`-Route mit einer GET-Anfrage aufgerufen wird.
+Der `server.js`-Code startet einen HTTP-Server auf dem Port 3000 und stellt eine API zur Verfügung, die einen zufälligen Witz aus einer vorgegebenen Liste zurückgibt.
 
 ## Verwendung
 
-### Installation und Starten des Servers
-Zunächst muss Node.js auf Ihrem Rechner installiert sein. Falls du Node.js noch nicht installiert hast, kannst du es von [hier](https://nodejs.org/) herunterladen und installieren. 
+### Installation 
 
-Sobald Node.js installiert ist, navigiere zu dem Verzeichnis, das die `server.js`-Datei enthält, in der Konsole oder Terminal. Du kannst den Server dann mit dem folgenden Befehl starten:
-```bash
+Dieser Code benötigt Node.js. Stellen Sie sicher, dass Sie Node.js und npm (Node Package Manager) auf Ihrem System installiert haben. 
+
+In Ihrem Terminal, navigieren Sie zu dem Verzeichnis, das den `server.js`-Code enthält und führen den folgenden Befehl aus: 
+
+```
+npm install http
+```
+
+Dieser Befehl installiert das `http`-Modul, das für die Ausführung dieses Codes benötigt wird.
+
+
+### Starten des Servers 
+
+Führen Sie diesen Befehl in Ihrem Terminal aus, um den Server zu starten:
+
+```
 node server.js
 ```
-Der Server sendet eine Meldung an die Konsole, die besagt, dass er auf Port 3000 hört.
 
-### API Aufruf
-Du kannst die API testen, indem du in deinem Webbrowser zur Adresse `http://localhost:3000/api/jokes` navigierst. Du solltest eine JSON-Antwort mit einem zufälligen Witz erhalten.
+Nach dem Ausführen dieses Befehls sollte eine Meldung ähnlich der folgenden angezeigt werden: 
 
-Alternativ kannst du auch ein HTTP-Clientwerkzeug wie [curl](https://curl.se/) oder [Postman](https://www.postman.com/) verwenden, um die GET-Anfrage zu senden. Hier ist, wie man das mit curl macht:
-```bash
-curl http://localhost:3000/api/jokes
+```
+Server läuft auf http://localhost:3000
 ```
 
-### Fehlerbehandlung
-Jeder Versuch, auf eine andere Route als `/api/jokes` zuzugreifen oder eine andere Methode als GET zu verwenden, führt zu einem HTTP-404-Fehler. Der Körper der Antwort enthält den Text "Not Found". 
 
-## Anpassung
-Die Witzliste und der Port, auf dem der Server lauscht, können angepasst werden. Ändere einfach die Werte in der `jokes`-Array oder der `PORT`-Variable in der `server.js`-Datei. Restart den Server, nachdem du Änderungen vorgenommen hast, damit deine Änderungen wirksam werden.
+### API-Endpoint 
+
+Der Server bietet einen einzigen API-Endpunkt:
+
+```
+GET /api/jokes
+```
+
+Dieser Endpunkt gibt einen zufälligen Witz aus der definierten Liste von Witzen zurück als JSON-Objekt zurück. 
+
+Ein Beispiel für eine erfolgreiche Antwort ist:
+
+```json
+{
+ "joke": "Warum können Programmierer keine guten Gärtner sein? Weil sie immer nur Bugs finden!"
+}
+```
+
+Wenn eine unbekannte Route oder Methode angefordert wird, gibt der Server eine 404-Fehlermeldung mit dem Text 'Not Found' zurück.
