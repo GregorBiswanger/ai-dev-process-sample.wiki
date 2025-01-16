@@ -1,35 +1,33 @@
-# Verwendung der `server.js` Datei
+# Dokumentation: Simple Joke Server
 
-Die `server.js` Datei ist ein einfacher HTTP Server, der auf Port 3000 läuft. Er liefert einen zufälligen Witz aus einer vordefinierten Liste, wenn ein GET-Request an `/api/jokes` gesendet wird.
+Der `server.js` Code, startet einen einfachen HTTP Server, welcher je nach Request eine zufällige Programmierer-Witze generiert. Der Server ist sehr leicht zu bedienen und kann für humorvolle oder entspannte Integrationen in anderen Projekten verwendet werden.
 
-## Voraussetzungen
-Um diese Datei zu verwenden, benötigen Sie Node.js auf Ihrem System installiert. Wenn Sie Node.js nicht haben, können Sie es [hier herunterladen](https://nodejs.org/).
+## Installation
 
-## Setup und Starten des Servers
-Nachdem Sie Node.js installiert haben, navigieren Sie im Terminal zu dem Ordner, in dem sich die `server.js` Datei befindet. Starten Sie den Server, indem Sie Folgendes in Ihr Terminal eingeben: 
+Zuerst muss sichergestellt werden, dass Node.js auf dem System installiert ist. Der Server wurde mit Node.js Version 12.16.1 entwickelt und getestet, andere Versionen könnten auch funktionieren, sind jedoch nicht getestet.
 
-```sh
+Der Server verwendet das eingebaute `http` Modul von Node.js, daher sind keine zusätzlichen Abhängigkeiten erforderlich.
+
+Der Server kann gestartet werden, indem man das Terminal öffnet, zum Verzeichnis des `server.js` Datei navigiert und den folgenden Befehl eingibt:
+
+```bash
 node server.js
 ```
 
-Dies startet Ihren Server und Sie sollten den Output sehen: `Server läuft auf http://localhost:3000`. 
+Nach erfolgreichem Start sollten Sie eine Meldung sehen, dass der Server auf `http://localhost:3000` läuft.
 
-## Benutzung des Servers
+## Verwendung
 
-Nachdem der Server gestartet wurde, können Sie einen GET-Request an `http://localhost:3000/api/jokes` senden, um einen zufälligen Witz zu erhalten. Sie können dies in Ihrem Browser tun oder mittels cURL Befehl im Terminal ausführen:
+Nach dem Starten des Servers, können Sie eine GET Anfrage an `http://localhost:3000/api/jokes` senden, um einen zufälligen Programmierer-Witz zu generieren.
 
-```sh
-curl http://localhost:3000/api/jokes
-```
-
-Die Antwort wird ein JSON-Objekt sein, das so aussieht:
+Der Server antwortet mit einem JSON-Objekt, welches den Schlüssen `joke` enthält. Hier ein Beispiel:
 
 ```json
 {
- "joke": "Warum können Geister so schlecht lügen? Weil man durch sie hindurchsieht!"
+ "joke": "Warum benutzen Programmierer keine Sonnencreme? Weil sie nicht wollen, dass ihre Codes verbrennen."
 }
 ```
 
-### Fehlerbedingungen
+Jede Anfrage ruft einen neuen Witz hervor.
 
-Wenn Sie versuchen auf eine andere Route zuzugreifen, die nicht `/api/jokes` ist oder eine andere Methode als GET verwenden, wird der Server mit einer 404-Fehlermeldung und dem Text 'Not Found' antworten.
+Anfragen an alle anderen Endpunkte außer `/api/jokes` führen zu einer 404-Antwort mit dem Body `Not Found`. 
